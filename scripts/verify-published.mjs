@@ -19,6 +19,9 @@ function run(command, args, options = {}) {
       `${command} ${args.join(" ")} failed with exit ${result.status}${result.stderr ? `\n${result.stderr}` : ""}`,
     );
   }
+  if (!options.capture) {
+    return "";
+  }
   return result.stdout.trim();
 }
 
