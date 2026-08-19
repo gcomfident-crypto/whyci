@@ -1,0 +1,45 @@
+{
+  "name": "whyci",
+  "version": "0.1.0",
+  "description": "Explain why GitHub Actions workflows will or will not trigger.",
+  "type": "module",
+  "bin": {
+    "whyci": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gcomfident-crypto/whyci.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gcomfident-crypto/whyci/issues"
+  },
+  "homepage": "https://github.com/gcomfident-crypto/whyci#readme",
+  "keywords": [
+    "github-actions",
+    "workflow",
+    "ci",
+    "paths",
+    "debugging"
+  ],
+  "author": "gcomfident-crypto",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.0.0 || >=22.0.0"
+  },
+  "dependencies": {
+    "minimatch": "^10.2.6",
+    "yaml": "^2.9.0"
+  }
+}

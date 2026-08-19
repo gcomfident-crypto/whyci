@@ -1,0 +1,15 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+      - '!legacy/**'
+    paths:
+      - 'src/**'
+      - '!src/generated/**'
+      - 'src/generated/keep/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'

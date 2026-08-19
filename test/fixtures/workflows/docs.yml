@@ -1,0 +1,5 @@
+name: Non-docs check
+on:
+  push:
+    paths-ignore:
+      - 'docs/**'

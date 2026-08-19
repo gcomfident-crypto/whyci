@@ -1,0 +1,5 @@
+.codex/
+.loopx/
+node_modules/
+coverage/
+*.tgz

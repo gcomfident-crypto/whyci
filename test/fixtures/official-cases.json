@@ -1,0 +1,47 @@
+[
+  {
+    "name": "branch and path filters both pass",
+    "workflow": "on:\n  push:\n    branches: [main]\n    paths: ['src/**']\n",
+    "event": "push",
+    "activity": null,
+    "branch": "main",
+    "files": ["src/index.js"],
+    "expected": true
+  },
+  {
+    "name": "path pass cannot override branch failure",
+    "workflow": "on:\n  push:\n    branches: [main]\n    paths: ['src/**']\n",
+    "event": "push",
+    "activity": null,
+    "branch": "feature",
+    "files": ["src/index.js"],
+    "expected": false
+  },
+  {
+    "name": "ordered negative path excludes docs",
+    "workflow": "on:\n  push:\n    paths: ['sub-project/**', '!sub-project/docs/**']\n",
+    "event": "push",
+    "activity": null,
+    "branch": "main",
+    "files": ["sub-project/docs/readme.md"],
+    "expected": false
+  },
+  {
+    "name": "paths-ignore runs when one path remains",
+    "workflow": "on:\n  push:\n    paths-ignore: ['docs/**']\n",
+    "event": "push",
+    "activity": null,
+    "branch": "main",
+    "files": ["docs/readme.md", "src/index.js"],
+    "expected": true
+  },
+  {
+    "name": "pull request branch is the base branch",
+    "workflow": "on:\n  pull_request:\n    branches: [main]\n",
+    "event": "pull_request",
+    "activity": "synchronize",
+    "branch": "main",
+    "files": ["src/index.js"],
+    "expected": true
+  }
+]
